@@ -232,6 +232,22 @@ in its config) and watch it with `mosquitto_sub -h <pc-ip> -t 'readershub/#' -v`
 | G3 | Read and Write a tag's User memory | Works; bad hex is refused |
 | G4 | Config: change power | The console shows the same power |
 
+### H. Android Reader issues (14 Nov and 1 Dec lists)
+
+| # | Do | Expect |
+|---|---|---|
+| H1 | Setting → Work Mode → Report fields: turn on **EPC memory**, TID, User memory, Reserved memory → Save; Inventory → Start | The memory columns fill in for the tags in the field (a tag without User memory shows `(none)`). The table scrolls sideways; every header is readable. |
+| H2 | If a memory column stays `…`: Debug Log, and as admin open `http://<board-ip>:8080/api/debug/mixinventory` with one tag in front of the antenna | Send both to support: the Debug Log entry starting "Report …" and the page's JSON (the reader's raw reply) |
+| H3 | Tag Auditor → **Tag selected in inventory page** → Read | Every bank filled |
+| H4 | Tag Memory → **First tag to respond** → Read, then Write | "Showing tag" names the strongest tag; a write asks first, naming that EPC |
+| H5 | Tag Memory: Tag Length 12, Write Data of 4 bytes → Write | Refused: "enter exactly 12 bytes (24 hex digits)" |
+| H6 | Setting → Work Mode → **Add** three times, type `E280`, `3000`, `FFFF`, tick two of them | Tags matching either ticked filter are read ("Any ticked"); "All ticked" needs both |
+| H7 | Setting → Work Mode → Scan Time 3*100ms → Set Parameter; then **Get Parameter** | "From the reader: … scan time 300 ms, Q …, session …" |
+| H8 | Antennas 1 and 2 both on, Scan Time 3*100ms, Inventory → Start | Tags of both antennas appear quickly (compare tags/s with antenna 1 alone) |
+| H9 | Set Mode → Active Mode; Auto Mode with TID on in Report fields | Each row shows the EPC and its TID |
+| H10 | Inventory → Start, then Stop; open Debug Log | "Stop scanning (Inventory)", and "Stopped" (or which screen is still scanning) |
+| H11 | Setting → Network → Ethernet: Static, IP / 24 / gateway → Set, with the cable in each port | The port with the cable is chosen; the address is shown on the Ethernet card afterwards |
+
 ## 6. Firmware updates (OTA)
 
 Boards running **v2026.10.25 or later** update themselves from this page:
