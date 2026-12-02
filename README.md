@@ -248,6 +248,18 @@ in its config) and watch it with `mosquitto_sub -h <pc-ip> -t 'readershub/#' -v`
 | H10 | Inventory → Start, then Stop; open Debug Log | "Stop scanning (Inventory)", and "Stopped" (or which screen is still scanning) |
 | H11 | Setting → Network → Ethernet: Static, IP / 24 / gateway → Set, with the cable in each port | The port with the cable is chosen; the address is shown on the Ethernet card afterwards |
 
+### I. Retest of 2 Dec (v2026.12.02)
+
+| # | Do | Expect |
+|---|---|---|
+| I1 | Setting → Work Mode → Report fields: turn on EPC memory, TID, User memory and Reserved memory → Save; then Set Mode → **Active Mode**. Repeat a few times | No crash. Active Mode starts reading and opens the Inventory. |
+| I2 | Board screen: Inventory with every report field on | The table scrolls sideways; the Times, Len, RSSI and Ant headers are readable |
+| I3 | Inventory → Start with memory fields off, then on (one antenna, then antennas 1 and 2) | Tags/s with memory fields on stays close to the rate with them off. Memory cells go from "reading…" to the value (or "no data"). |
+| I4 | Active Mode with TID on; after a minute open Debug Log | The memory fields fill in. "Report memory round: X of Y tags complete in N ms" appears every 30 s. If cells stay "reading…", send these lines. |
+| I5 | Tag Auditor → Read a tag without User memory | "This tag has no User memory" |
+| I6 | Setting → Antennas: tick a port with **no** antenna → Set | Refused: "no antenna on port N…"; a port with an antenna is accepted at 20 dBm |
+| I7 | Board screen: Setting → Work Mode → Scan Time 3*100ms → Set Parameter, then Get Parameter | The values come back from the reader (scan time 300 ms) |
+
 ## 6. Firmware updates (OTA)
 
 Boards running **v2026.10.25 or later** update themselves from this page:
