@@ -260,6 +260,17 @@ in its config) and watch it with `mosquitto_sub -h <pc-ip> -t 'readershub/#' -v`
 | I6 | Setting → Antennas: tick a port with **no** antenna → Set | Refused: "no antenna on port N…"; a port with an antenna is accepted at 20 dBm |
 | I7 | Board screen: Setting → Work Mode → Scan Time 3*100ms → Set Parameter, then Get Parameter | The values come back from the reader (scan time 300 ms) |
 
+### J. Issue list of 11 Dec (v2026.12.11)
+
+| # | Do | Expect |
+|---|---|---|
+| J1 | Turn TID on; web console: start a scan, then close the browser tab without Stop or Disconnect. Board: Inventory → Start | Tags are read. After about 45 s the Debug Log says "Web console closed while scanning: its scan stopped". A new web session connects and reads tags. |
+| J2 | Press the X at the top right, and menu → Exit Application | The app closes. It is not the sign-in page. |
+| J3 | Setting → Web, with the board connected to the router | `http://<address from your router>:8080` is listed first, then `http://idtech.local:8080`. It is the same address the router lists for the board. |
+| J4 | Keep the board on that network for 5 minutes and watch Setting → Web | The address stays and the web console stays reachable. |
+| J5 | Turn on all four memory fields and press Start, with many tags in range | Tags appear right away, with pauses of about 1 s at most. The memory cells fill in, and cells that cannot be read show "no data". |
+| J6 | Board screen: Inventory with every field on | The striped rows span the full width, and every cell is under its header. |
+
 ## 6. Firmware updates (OTA)
 
 Boards running **v2026.10.25 or later** update themselves from this page:
