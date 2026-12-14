@@ -271,6 +271,23 @@ in its config) and watch it with `mosquitto_sub -h <pc-ip> -t 'readershub/#' -v`
 | J5 | Turn on all four memory fields and press Start, with many tags in range | Tags appear right away, with pauses of about 1 s at most. The memory cells fill in, and cells that cannot be read show "no data". |
 | J6 | Board screen: Inventory with every field on | The striped rows span the full width, and every cell is under its header. |
 
+### K. Issue list of 14 Dec (v2026.12.14)
+
+Do not write, erase or kill any E200470A… or E2004709… tag; K10 writes nothing.
+
+| # | Do | Expect |
+|---|---|---|
+| K1 | Inventory → Fields: TID on. About 5 tags in range → Start | Every TID filled within 10 s |
+| K2 | Same with 50 tags or more; time until no TID shows "reading…" | All TIDs filled within 60 s, the count of filled cells rising all the time. Note the tag count and the time. |
+| K3 | During K2, watch the Times and RSSI columns | They keep changing; the table never freezes for more than about 2 s |
+| K4 | Fields: TID, User and EPC memory on; repeat K2 | All three filled within 2 minutes; a tag without User memory shows "(none)" |
+| K5 | During K2 or K4, open Debug Log | "Report memory round: X of Y tags complete in N ms": X rises to Y, N at most about 1500 |
+| K6 | Setting → Reader Config → Session S2, repeat K2, then set the session back | Same as K2 |
+| K7 | Setting → RF & Band → Get Band | The current band and its range |
+| K8 | Select China band-2 → Set Band → confirm → Get Band. Then Chinese band-1 and US band | "Band set."; Get Band reports the band just set (China band 2: 920.125–924.875 MHz) |
+| K9 | Set China band-2 while Inventory is scanning; reboot; Get Band. Then set your normal band back | The scan goes on; after the reboot the band is still China band 2 |
+| K10 | Tag Memory → Read Data / Write Data, bank TID: type Tag Length 14; choose EPC, type 16, choose TID; Start 04 + Length 12 → Read; Start 04 + Length 8 → Read; bank USER, Length 16 | 14 cannot be typed; 16 becomes 12; 04 + 12 is refused ("only the first 12 bytes…"); 04 + 8 reads 8 bytes; USER accepts 16. Same in the web console. |
+
 ## 6. Firmware updates (OTA)
 
 Boards running **v2026.10.25 or later** update themselves from this page:
