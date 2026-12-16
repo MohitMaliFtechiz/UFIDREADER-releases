@@ -271,7 +271,7 @@ in its config) and watch it with `mosquitto_sub -h <pc-ip> -t 'readershub/#' -v`
 | J5 | Turn on all four memory fields and press Start, with many tags in range | Tags appear right away, with pauses of about 1 s at most. The memory cells fill in, and cells that cannot be read show "no data". |
 | J6 | Board screen: Inventory with every field on | The striped rows span the full width, and every cell is under its header. |
 
-### K. Issue list of 14 Dec (v2026.12.14)
+### K. Issue list of 14 Dec (v2026.12.14, v2026.12.14b)
 
 Do not write, erase or kill any E200470A… or E2004709… tag; K10 writes nothing.
 
@@ -287,6 +287,8 @@ Do not write, erase or kill any E200470A… or E2004709… tag; K10 writes nothi
 | K8 | Select China band-2 → Set Band → confirm → Get Band. Then Chinese band-1 and US band | "Band set."; Get Band reports the band just set (China band 2: 920.125–924.875 MHz) |
 | K9 | Set China band-2 while Inventory is scanning; reboot; Get Band. Then set your normal band back | The scan goes on; after the reboot the band is still China band 2 |
 | K10 | Tag Memory → Read Data / Write Data, bank TID: type Tag Length 14; choose EPC, type 16, choose TID; Start 04 + Length 12 → Read; Start 04 + Length 8 → Read; bank USER, Length 16 | 14 cannot be typed; 16 becomes 12; 04 + 12 is refused ("only the first 12 bytes…"); 04 + 8 reads 8 bytes; USER accepts 16. Same in the web console. |
+| K11 | v2026.12.14b: Fields TID on, 100 tags or more → Start | Most TIDs appear together within a few seconds, not one by one; all within 60 s |
+| K12 | v2026.12.14b: after K11 press Stop, stay on Inventory 2 minutes, then open Debug Log | "Report memory round" lines no more than about one every 10 s once nothing new is read |
 
 ## 6. Firmware updates (OTA)
 
